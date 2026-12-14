@@ -1,6 +1,8 @@
 # jd-skill-matcher
 
 > 채용공고에서 요구 역량을 **직접 파인튜닝한 NER 모델**로 뽑아, 내 역량과 비교해 "무엇부터 준비할지"를 보여주는 프로토타입.
+> **🚀 배포: [https://jd-skill-matcher-fjec5spjkok2p2zwsrsckg.streamlit.app](https://jd-skill-matcher-fjec5spjkok2p2zwsrsckg.streamlit.app)** (잠들어 있으면 "Wake up" 후 1~2분)
+>
 > AI Agent 개별 프로젝트 · 2026-12-14 · 명세 [PRD.md](PRD.md) · 결정 기록 [DECISION.md](DECISION.md) · AI 작업 지침 [CLAUDE.md](CLAUDE.md)
 
 ## 왜 만들었나
@@ -54,6 +56,7 @@ pytest                                         # 단위 테스트 24개
 ```
 
 ## 배포 (Streamlit Community Cloud · D-025)
+- **주소:** https://jd-skill-matcher-fjec5spjkok2p2zwsrsckg.streamlit.app — 사기업·공기업 공고 1,413개 분석 결과 포함, 프로젝트 추천(OpenAI)은 비용 때문에 꺼 둠
 - 저장소에는 원문 대신 `data/deploy/`(추출 역량·공고 링크·필수/우대 표시)만 있다. 갱신: `python scripts/build_deploy_data.py`
 - 모델은 GitHub Release `v1.0`의 `ner_model.zip` — 앱이 처음 뜰 때 자동으로 받는다 (`config.yaml deploy.model_url`).
 - share.streamlit.io → New app → 이 저장소, branch `main`, main file `src/jdskill/app.py`, Python 3.11.
