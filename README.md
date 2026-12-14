@@ -53,6 +53,12 @@ streamlit run src/jdskill/app.py               # ⑦ 화면
 pytest                                         # 단위 테스트 24개
 ```
 
+## 배포 (Streamlit Community Cloud · D-025)
+- 저장소에는 원문 대신 `data/deploy/`(추출 역량·공고 링크·필수/우대 표시)만 있다. 갱신: `python scripts/build_deploy_data.py`
+- 모델은 GitHub Release `v1.0`의 `ner_model.zip` — 앱이 처음 뜰 때 자동으로 받는다 (`config.yaml deploy.model_url`).
+- share.streamlit.io → New app → 이 저장소, branch `main`, main file `src/jdskill/app.py`, Python 3.11.
+- 프로젝트 추천(OpenAI)을 켜려면 앱 Settings → Secrets에 `OPENAI_API_KEY = "..."`. 공개 링크라 비워 두는 것을 권장.
+
 ## 화면
 - **내 준비도**: 역량 순위(필수 1점 · 우대 0.5점 가중, D-024), 내 충족 여부, 준비 우선순위 (SKILL 프로젝트로 보완 / CERT 시험 / EXP 채울 수 없음)
 - **공고별**: 공고마다 준비도 %와 부족 역량, 출처 링크 (원문은 싣지 않음)

@@ -1,4 +1,4 @@
-"""M7 Streamlit 화면. 실행: 프로젝트 루트, venv, models/ner + data/processed/extracted.jsonl 필요
+"""M7 Streamlit 화면. 실행: 프로젝트 루트, venv. 모델이 없으면 config.yaml deploy.model_url 에서 받는다 (D-025)
 
     streamlit run src/jdskill/app.py
 
@@ -69,23 +69,29 @@ h1, h2, h3 {letter-spacing: -0.02em;}
 """, unsafe_allow_html=True)
 
 
-@st.cache_data
-def load_posts() -> list[dict]:
-    f = ROOT / "data" / "processed" / "extracted.jsonl"
+PROC, DEPLOY = ROOT / "data" / "processed", ROOT / "data" / "deploy"
+
+
+def _rows(name: str) -> list[dict]:
+    """로컬은 data/processed, 배포는 원문 없는 data/deploy (D-025)."""
+    f = PROC / name if (PROC / name).exists() else DEPLOY / name
     return [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
 @st.cache_data
-def load_sent_text() -> dict[str, str]:
-    f = ROOT / "data" / "processed" / "sentences.jsonl"
-    return {(r := json.loads(l))["sent_id"]: r["text"] for l in f.read_text(encoding="utf-8").splitlines()}
+def load_posts() -> list[dict]:
+    return _rows("extracted.jsonl")
 
 
 @st.cache_data
-def load_sent_field() -> dict[str, str]:
-    """문장 → qual(지원자격=필수) / pref(우대사항=우대). D-024"""
-    f = ROOT / "data" / "processed" / "sentences.jsonl"
-    return {(r := json.loads(l))["sent_id"]: r.get("field", "qual") for l in f.read_text(encoding="utf-8").splitlines()}
+def load_sents() -> tuple[dict[str, str], dict[str, str]]:
+    """문장 ID → (원문 또는 OR 표시), (qual=필수 / pref=우대). D-024"""
+    if (PROC / "sentences.jsonl").exists():
+        rows = _rows("sentences.jsonl")
+        return {r["sent_id"]: r["text"] for r in rows}, {r["sent_id"]: r.get("field", "qual") for r in rows}
+    rows = _rows("sent_meta.jsonl")  # 배포: 원문 대신 OR 여부만 → requirement_groups 가 같은 결과를 낸다
+    return ({r["sent_id"]: "또는" if r["or"] else "" for r in rows},
+            {r["sent_id"]: r["field"] for r in rows})
 
 
 @st.cache_resource
@@ -185,9 +191,10 @@ prof = Profile(years=years, skills=[s.strip() for s in skills.split(",") if s.st
                certs=[c.strip() for c in certs.split(",") if c.strip()])
 
 try:
-    posts_all, sent_text, sent_field = load_posts(), load_sent_text(), load_sent_field()
+    posts_all = load_posts()
+    sent_text, sent_field = load_sents()
 except FileNotFoundError:
-    st.error("data/processed/extracted.jsonl 이 없습니다. `python -m jdskill.extract` 를 먼저 실행하세요.")
+    st.error("extracted.jsonl 이 없습니다. `python -m jdskill.extract` 후 `python scripts/build_deploy_data.py` 를 실행하세요.")
     st.stop()
 
 sec_key = {"사기업": "private", "공기업": "public", "전체": None}[sector]

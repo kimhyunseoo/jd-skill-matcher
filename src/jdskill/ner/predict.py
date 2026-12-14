@@ -11,11 +11,34 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ..config import ROOT
+from ..config import ROOT, load_config
 from ..labeling.spans import bio_to_spans
 from .postprocess import clean
 
 DEFAULT_DIR = ROOT / "models" / "ner"
+
+
+def ensure_model(model_dir: Path = DEFAULT_DIR) -> Path:
+    """모델 폴더가 비어 있으면 config.yaml deploy.model_url(GitHub Release zip)에서 받아 푼다 (D-025)."""
+    if (model_dir / "config.json").exists():
+        return model_dir
+    import io
+    import zipfile
+
+    import httpx
+
+    url = load_config().get("deploy", {}).get("model_url")
+    if not url:
+        raise FileNotFoundError(f"{model_dir} 에 모델이 없고 config.yaml deploy.model_url 도 없습니다.")
+    with httpx.Client(follow_redirects=True, timeout=600) as c:
+        data = c.get(url).raise_for_status().content
+    model_dir.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        for m in z.infolist():
+            name = Path(m.filename).name  # zip 안 폴더 구조와 무관하게 파일만 꺼낸다
+            if name and not m.is_dir():
+                (model_dir / name).write_bytes(z.read(m))
+    return model_dir
 
 
 class NerModel:
@@ -24,6 +47,7 @@ class NerModel:
         from transformers import AutoModelForTokenClassification, AutoTokenizer
 
         self.torch = torch
+        model_dir = ensure_model(Path(model_dir))
         self.tok = AutoTokenizer.from_pretrained(str(model_dir))
         self.model = AutoModelForTokenClassification.from_pretrained(str(model_dir)).eval()
         self.id2label = self.model.config.id2label

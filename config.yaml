@@ -26,3 +26,6 @@ preprocess:               # D-010, D-012
   test_pct_public: 5      # 공고 해시 기준 % (gold 공기업 40문장을 뽑을 test 공고)
   test_pct_private: 50    # 사기업은 절반을 test 로 (gold 60문장 + 학습용 절반)
   val_pct: 10
+
+deploy:                   # D-025 Streamlit Community Cloud
+  model_url: https://github.com/kimhyunseoo/jd-skill-matcher/releases/download/v1.0/ner_model.zip
