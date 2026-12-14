@@ -1,0 +1,45 @@
+{
+ "postings": {
+  "public": 1500,
+  "private": 40
+ },
+ "excluded": {
+  "attachment_only": 127
+ },
+ "removed_lines": {
+  "age": 813,
+  "military": 1266,
+  "no_limit": 1059,
+  "too_short": 934,
+  "availability": 593,
+  "disqualify": 1192,
+  "refer": 353,
+  "residence": 264,
+  "header": 433,
+  "location": 47
+ },
+ "sentences": {
+  "public/normal": 15324,
+  "public/normal/unique": 7618,
+  "public/social_pref": 6439,
+  "public/social_pref/unique": 2694,
+  "leak_removed_from_train": 4940,
+  "private/normal": 444,
+  "private/normal/unique": 443,
+  "private/social_pref": 1,
+  "private/social_pref/unique": 1
+ },
+ "splits": {
+  "train": 1178,
+  "val": 169,
+  "test": 66
+ },
+ "split_by_sector": {
+  "public/val": 161,
+  "public/train": 1161,
+  "public/test": 51,
+  "private/val": 8,
+  "private/test": 15,
+  "private/train": 17
+ }
+}

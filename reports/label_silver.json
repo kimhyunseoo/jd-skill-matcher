@@ -1,0 +1,50 @@
+{
+ "runs": [
+  {
+   "in": 737579,
+   "out": 117637,
+   "sec": 1521.6580636997533,
+   "n": 7837,
+   "calls": 392,
+   "failed_batches": 0,
+   "wall_sec": 194.5,
+   "cost_usd": 0.4833,
+   "model": "gpt-4.1-mini",
+   "prompt_version": "label-v3"
+  }
+ ],
+ "summary": {
+  "silver.jsonl": {
+   "sentences": 7243,
+   "with_entity": 2149,
+   "entities": 4227,
+   "by_label": {
+    "EXP": 1055,
+    "CERT": 1961,
+    "SKILL": 1211
+   },
+   "dropped": 477,
+   "dropped_ratio": 0.1014,
+   "by_sector": {
+    "public": 6952,
+    "private": 291
+   }
+  },
+  "llm_test.jsonl": {
+   "sentences": 594,
+   "with_entity": 162,
+   "entities": 313,
+   "by_label": {
+    "CERT": 55,
+    "EXP": 57,
+    "SKILL": 201
+   },
+   "dropped": 35,
+   "dropped_ratio": 0.1006,
+   "by_sector": {
+    "public": 443,
+    "private": 151
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+# 🔒 사용자가 작성하는 정답 라벨. 파일명 = {posting_id}.yaml (이 템플릿은 복사해서 사용)
+posting_id: p00_sample
+eligibility:
+  min_years: 0          # 신입 가능 0, 모르면 null
+  degree: bachelor      # none | bachelor | master | phd | null
+requirements:
+  - name: Python
+    priority: required  # required | preferred
+    category: language
+  - name: PyTorch
+    priority: required
+    category: framework
+    alternatives: [PyTorch, TensorFlow]

@@ -1,0 +1,16 @@
+# 🤖 파인튜닝한 추출 모델을 Ollama에 등록 (F9, D-024)
+# 실행 위치: train/serve/  (GGUF 파일을 이 폴더에 둔 뒤)
+#   ollama create jd-extractor -f Modelfile
+#   그다음 config.yaml llm.backends.ollama.chat_model 을 jd-extractor 로 바꾼다.
+FROM ./jd-extractor-q8_0.gguf
+
+# Qwen2.5 ChatML 형식 (학습 때 쓴 chat template 과 같아야 한다)
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+PARAMETER stop "<|im_end|>"
+PARAMETER temperature 0
+PARAMETER num_ctx 4096

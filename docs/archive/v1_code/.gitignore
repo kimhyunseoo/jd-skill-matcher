@@ -1,0 +1,25 @@
+# 비밀값
+.env
+
+# 개인 데이터·수집 원문 (D-017, D-019)
+data/experiences.yaml
+data/postings/*
+!data/postings/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+data/app.db
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# OS
+.DS_Store
+
+# 학습 데이터·모델 (D-024)
+train/out/*
+!train/out/.gitkeep
+train/serve/*.gguf

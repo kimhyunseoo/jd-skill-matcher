@@ -1,0 +1,23 @@
+---
+id: p00_sample
+company: 회사A
+title: AI Engineer (신입)
+source: sample
+url: ""
+collected_at: 2026-12-11
+note: 형식 예시용 가상 공고 (실제 공고 아님)
+---
+[주요업무]
+- LLM 기반 서비스의 RAG 파이프라인 개발
+- 모델 서빙 및 API 개발
+
+[자격요건]
+- 신입 지원 가능, 학사 이상
+- Python 능숙자
+- PyTorch 또는 TensorFlow 사용 경험
+- 벡터 데이터베이스 활용 경험
+
+[우대사항]
+- Docker, Kubernetes 사용 경험
+- MLOps 파이프라인 구축 경험
+- 원활한 커뮤니케이션 능력

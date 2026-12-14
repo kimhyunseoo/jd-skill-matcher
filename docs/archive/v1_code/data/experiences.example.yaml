@@ -1,0 +1,36 @@
+# 제출용 샘플. 실제 파일은 data/experiences.yaml (git 제외, 구조 동일).
+profile:
+  target_role: AI Engineer
+  degree: bachelor          # none | bachelor | master | phd (졸업 예정 포함)
+  years: 0                  # 경력 연차, 신입 = 0
+
+experiences:
+  - id: industry-rag
+    title: 산학 협력 RAG 챗봇 프로젝트
+    type: project           # project | education | certification | work | etc
+    period: 2025-03 ~ 2025-08
+    tech_stack: [Python, LangChain, FAISS, FastAPI]
+    role: 검색 파이프라인 설계와 구현 담당
+    achievements:
+      - 사내 문서 검색 정확도를 키워드 검색 대비 개선
+      - FAISS 기반 벡터 검색 서버 구축
+    description: 사내 문서 질의응답 RAG 시스템
+
+  - id: capstone-lstm
+    title: 캡스톤 LSTM 수요 예측 + Vertex AI 배포
+    type: project
+    period: 2025-09 ~ 2025-12
+    tech_stack: [Python, TensorFlow, LSTM, Google Cloud Vertex AI, Docker]
+    role: 모델 학습 담당, 배포는 보조
+    achievements:
+      - LSTM 시계열 예측 모델 학습과 하이퍼파라미터 튜닝
+      - Vertex AI 엔드포인트 배포에 보조로 참여
+
+  - id: nvidia-course
+    title: NVIDIA AI 교육 과정
+    type: education
+    period: 2026-10 ~ 2026-12
+    tech_stack: [PyTorch, NVIDIA NIM, LLM]
+    role: 수강생
+    achievements:
+      - LLM API를 활용한 실습 과제 수행

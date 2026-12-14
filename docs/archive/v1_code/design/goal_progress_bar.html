@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>목표 달성도 바 — 디자인 시안</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --line: #e7e9f1;
+    --track: #eef0f6;
+    --met-a: #6366f1;
+    --met-b: #8b5cf6;
+    --partial: #f5b544;
+    --partial-soft: #fde7bf;
+    --unmet: #e3e6ee;
+    --accent-glow: rgba(124, 92, 246, .35);
+    --chip: #f1f0ff;
+    --chip-text: #5b4bd6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0d14;
+      --card: #131622;
+      --text: #eef1f8;
+      --muted: #8b93a7;
+      --line: #22263a;
+      --track: #1b1f2e;
+      --partial-soft: #3a2f17;
+      --unmet: #232838;
+      --chip: #1f1d3a;
+      --chip-text: #b4a9ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 20px;
+    background: var(--bg); color: var(--text);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    max-width: 880px; margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px 32px 24px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 12px 32px -12px rgba(15,23,42,.10);
+  }
+
+  /* 헤더 */
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .role { font-size: 26px; font-weight: 750; letter-spacing: -.02em; margin-top: 4px; display: flex; align-items: center; gap: 10px; }
+  .chip {
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    background: var(--chip); color: var(--chip-text); white-space: nowrap;
+  }
+  .score { text-align: right; }
+  .score .num {
+    font-size: 44px; font-weight: 800; letter-spacing: -.04em; line-height: 1;
+    background: linear-gradient(135deg, var(--met-a), var(--met-b));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-variant-numeric: tabular-nums;
+  }
+  .score .num small { font-size: 22px; font-weight: 700; }
+  .score .delta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* 바 영역 */
+  .race { position: relative; margin: 44px 0 10px; }
+  .track {
+    position: relative; height: 14px; border-radius: 999px;
+    background: var(--unmet); overflow: hidden;
+  }
+  .seg { position: absolute; top: 0; bottom: 0; left: 0; width: 0; transition: width 1.4s cubic-bezier(.22,1,.36,1); }
+  .seg.met {
+    background: linear-gradient(90deg, var(--met-a), var(--met-b));
+    border-radius: 999px; z-index: 2;
+    box-shadow: 0 0 16px var(--accent-glow);
+  }
+  .seg.met::after { /* 흐르는 하이라이트 */
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.35) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: sheen 2.8s ease-in-out infinite;
+  }
+  .seg.partial {
+    z-index: 1; border-radius: 0 999px 999px 0;
+    background: linear-gradient(90deg, var(--partial), #f7c96b);
+  }
+  @keyframes sheen { 0% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+
+  /* 마일스톤 눈금 */
+  .ticks { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+  .ticks i { position: absolute; top: 3px; bottom: 3px; width: 2px; border-radius: 2px; background: var(--card); opacity: .7; }
+
+  /* 러너 마커 */
+  .runner {
+    position: absolute; bottom: 22px; left: 0; z-index: 5;
+    transform: translateX(-50%);
+    transition: left 1.4s cubic-bezier(.22,1,.36,1);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .runner .bubble {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 10px 5px 6px; border-radius: 999px;
+    background: var(--text); color: var(--card);
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+    box-shadow: 0 6px 18px -6px rgba(15,23,42,.45);
+  }
+  .runner .avatar {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 13px;
+    background: linear-gradient(135deg, var(--met-a), var(--met-b));
+  }
+  .runner .avatar span { display: inline-block; transform: scaleX(-1); animation: bob .5s ease-in-out infinite alternate; }
+  .runner .stem { width: 2px; height: 8px; background: var(--text); opacity: .8; }
+  @keyframes bob { from { transform: scaleX(-1) translateY(0); } to { transform: scaleX(-1) translateY(-2px); } }
+
+  .finish {
+    position: absolute; right: 0; top: -24px; z-index: 4;
+    font-size: 12px; font-weight: 700; color: var(--muted);
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  .scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 8px; font-variant-numeric: tabular-nums; }
+
+  /* 범례 + 요약 */
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; white-space: nowrap; font-size: 13px; color: var(--muted); }
+  .legend b { color: var(--text); font-weight: 700; margin-left: 2px; font-variant-numeric: tabular-nums; }
+  .cnt { font-size: 12px; opacity: .8; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .dot.met { background: linear-gradient(135deg, var(--met-a), var(--met-b)); }
+  .dot.partial { background: var(--partial); }
+  .dot.unmet { background: var(--unmet); outline: 1px solid var(--line); }
+  .next { font-size: 13px; color: var(--muted); }
+  .next .tag { display: inline-block; margin-left: 4px; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--track); color: var(--text); }
+  .next strong { color: var(--text); }
+
+  .note { max-width: 880px; margin: 18px auto 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seg, .runner { transition: none; }
+    .seg.met::after, .runner .avatar span { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="goal">
+  <div class="head">
+    <div>
+      <div class="eyebrow">목표 직무</div>
+      <div class="role"><span id="role"></span><span class="chip" id="applyChip"></span></div>
+    </div>
+    <div class="score">
+      <div class="num"><span id="pct">0</span><small>%</small></div>
+      <div class="delta" id="sub"></div>
+    </div>
+  </div>
+
+  <div class="race">
+    <div class="runner" id="runner">
+      <div class="bubble"><span class="avatar"><span>🏃</span></span><span id="runnerLabel">나</span></div>
+      <div class="stem"></div>
+    </div>
+    <div class="finish">🏁 목표</div>
+    <div class="track">
+      <div class="seg partial" id="segPartial"></div>
+      <div class="seg met" id="segMet"></div>
+      <div class="ticks"><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i></div>
+    </div>
+    <div class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+  </div>
+
+  <div class="foot">
+    <div class="legend">
+      <span><i class="dot met"></i>충족 <b id="pMet"></b> <span class="cnt" id="nMet"></span></span>
+      <span><i class="dot partial"></i>부분 충족 <b id="pPartial"></b> <span class="cnt" id="nPartial"></span></span>
+      <span><i class="dot unmet"></i>남은 거리 <b id="pUnmet"></b> <span class="cnt" id="nUnmet"></span></span>
+    </div>
+    <div class="next" id="next"></div>
+  </div>
+</div>
+
+<p class="note">
+  시안 v2 · 데이터는 예시값. <b>채워진 길이 = 목표 달성도</b>, 🏃는 항상 채워진 끝에 선다.
+  보라 = 충족 역량이 채운 몫, 앰버 = 부분 충족 역량이 채운 몫(30%만 인정), 회색 = 남은 거리.
+  실제 구현에서는 Streamlit이 아래 DATA를 채워 넣는다.
+</p>
+
+<script>
+  // Streamlit에서 json.dumps로 이 객체만 바꿔 넣으면 된다.
+  const DATA = {
+    role: "AI Engineer",
+    applyNow: 3,                       // 지금 지원 추천 공고 수
+    counts: { met: 12, partial: 4, unmet: 8 },
+    share:  { met: 0.55, partial: 0.22, unmet: 0.23 }, // 요구 빈도 가중 비중 (합 1)
+    partialScore: 0.3,
+    nextSkills: ["RAG Evaluation", "Docker"],          // 우선순위 상위 갭
+    nextGain: 9                                          // 위 갭을 채우면 오르는 %p
+  };
+
+  // 채워지는 몫: 충족은 비중 전부, 부분 충족은 비중의 30%
+  const fillMet = DATA.share.met * 100;
+  const fillPartial = DATA.share.partial * DATA.partialScore * 100;
+  const goal = Math.round(fillMet + fillPartial);
+  const total = DATA.counts.met + DATA.counts.partial + DATA.counts.unmet;
+
+  document.getElementById("role").textContent = DATA.role;
+  document.getElementById("applyChip").textContent = `지금 지원 추천 ${DATA.applyNow}곳`;
+  document.getElementById("sub").textContent = `보유 역량 ${DATA.counts.met} / ${total}`;
+  document.getElementById("pMet").textContent = Math.round(fillMet) + "%";
+  document.getElementById("pPartial").textContent = "+" + Math.round(fillPartial) + "%";
+  document.getElementById("pUnmet").textContent = (100 - goal) + "%";
+  document.getElementById("nMet").textContent = `(${DATA.counts.met}개)`;
+  document.getElementById("nPartial").textContent = `(${DATA.counts.partial}개)`;
+  document.getElementById("nUnmet").textContent = `(미충족 ${DATA.counts.unmet}개)`;
+  document.getElementById("runnerLabel").textContent = `나 · ${goal}%`;
+  document.getElementById("next").innerHTML =
+    `다음 한 걸음 <strong>+${DATA.nextGain}%p</strong>` +
+    DATA.nextSkills.map(s => `<span class="tag">${s}</span>`).join("");
+
+  requestAnimationFrame(() => setTimeout(() => {
+    document.getElementById("segMet").style.width = fillMet + "%";
+    document.getElementById("segPartial").style.width = (fillMet + fillPartial) + "%";
+    document.getElementById("runner").style.left = goal + "%";
+
+    // 숫자 카운트업
+    const el = document.getElementById("pct");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { el.textContent = goal; return; }
+    const t0 = performance.now(), dur = 1400;
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    (function tick(now) {
+      const p = Math.min((now - t0) / dur, 1);
+      el.textContent = Math.round(goal * ease(p));
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }, 120));
+</script>
+</body>
+</html>

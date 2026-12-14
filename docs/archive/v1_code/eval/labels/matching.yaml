@@ -1,0 +1,5 @@
+# 🔒 사용자가 작성하는 매칭 정답 (목표 20건). skill 은 정규화된 canonical_name 기준.
+# - skill: Docker
+#   verdict: partial          # met | partial | unmet
+#   experience_id: capstone-lstm   # 선택: 정답 근거
+labels: []

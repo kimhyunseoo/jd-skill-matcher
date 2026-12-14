@@ -1,0 +1,6 @@
+# 복사해서 data/my_profile.yaml 로 저장 (git 제외). 화면에서도 수정 가능.
+target_role: AI 엔지니어
+sector: private          # public | private | all
+years: 0                 # 경력 연수 (신입 = 0)
+skills: [Python, PyTorch, Transformers, Hugging Face, SQL, Git, FastAPI, Docker, LLM, RAG, Streamlit]
+certs: [정보처리기사, TOEIC 850점]

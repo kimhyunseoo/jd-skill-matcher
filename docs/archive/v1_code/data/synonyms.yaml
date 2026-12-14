@@ -1,0 +1,5 @@
+# 수동 동의어 사전 (정규화 보조). 대표 표기(영어): [다른 표기들]
+# 사용 방식은 normalize/ 구현에서 사용자가 정한다.
+PyTorch: [파이토치, torch]
+Vector Database: [벡터DB, 벡터 데이터베이스, pgvector, Vector Store, FAISS, Milvus]
+RAG: [Retrieval-Augmented Generation, 검색 증강 생성]

@@ -1,0 +1,478 @@
+{
+ "created": "2026-12-14 10:53",
+ "tag": "baseline",
+ "seed": 42,
+ "gold": {
+  "sentences": 100,
+  "public": 40,
+  "private": 60,
+  "entities": {
+   "CERT": 18,
+   "EXP": 3,
+   "SKILL": 72
+  }
+ },
+ "systems": {
+  "llm": {
+   "sent_per_sec": 5.15,
+   "sent_per_sec_parallel": 40.29,
+   "cost_per_1k_usd": 0.0617,
+   "model": "gpt-4.1-mini",
+   "prompt_version": "label-v3",
+   "scores": {
+    "all": {
+     "SKILL": {
+      "precision": 0.9333,
+      "recall": 0.9722,
+      "f1-score": 0.9524,
+      "support": 72.0
+     },
+     "CERT": {
+      "precision": 1.0,
+      "recall": 0.8889,
+      "f1-score": 0.9412,
+      "support": 18.0
+     },
+     "EXP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+     },
+     "micro": {
+      "precision": 0.9468,
+      "recall": 0.957,
+      "f1-score": 0.9519,
+      "support": 93.0
+     },
+     "macro": {
+      "precision": 0.9778,
+      "recall": 0.9537,
+      "f1-score": 0.9645,
+      "support": 93.0
+     }
+    },
+    "public": {
+     "SKILL": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+     },
+     "CERT": {
+      "precision": 1.0,
+      "recall": 0.8889,
+      "f1-score": 0.9412,
+      "support": 18.0
+     },
+     "EXP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+     },
+     "micro": {
+      "precision": 0.9444,
+      "recall": 0.8947,
+      "f1-score": 0.9189,
+      "support": 19.0
+     },
+     "macro": {
+      "precision": 0.6667,
+      "recall": 0.6296,
+      "f1-score": 0.6471,
+      "support": 19.0
+     }
+    },
+    "private": {
+     "SKILL": {
+      "precision": 0.9459,
+      "recall": 0.9722,
+      "f1-score": 0.9589,
+      "support": 72.0
+     },
+     "EXP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+     },
+     "micro": {
+      "precision": 0.9474,
+      "recall": 0.973,
+      "f1-score": 0.96,
+      "support": 74.0
+     },
+     "macro": {
+      "precision": 0.973,
+      "recall": 0.9861,
+      "f1-score": 0.9795,
+      "support": 74.0
+     }
+    }
+   },
+   "errors": [
+    {
+     "sent_id": "alio_301041#s15",
+     "text": "한국사능력검정시험(접수마감일 기준 인증등급 3급 이상) : 서류전형 및 면접전형에서 각 2점",
+     "missed": [
+      "한국사능력검정시험/CERT"
+     ],
+     "wrong": []
+    },
+    {
+     "sent_id": "alio_288013#s5",
+     "text": "OA관련 자격증 및 운전면허증 보유자는 작업원 등록심사 시 자격증 보유점수 인정가능",
+     "missed": [],
+     "wrong": [
+      "OA/SKILL"
+     ]
+    },
+    {
+     "sent_id": "alio_297110#s28",
+     "text": "운전면허 자격 소지자(제1종 또는 제2종)",
+     "missed": [
+      "운전면허/CERT"
+     ],
+     "wrong": []
+    },
+    {
+     "sent_id": "private_030#s8",
+     "text": "(사기업 문장 비공개)",
+     "missed": [
+      "Triton Inference Server/SKILL",
+      "LLM/SKILL"
+     ],
+     "wrong": [
+      "Triton/SKILL"
+     ]
+    },
+    {
+     "sent_id": "private_021#s14",
+     "text": "(사기업 문장 비공개)",
+     "missed": [],
+     "wrong": [
+      "AI/SKILL"
+     ]
+    },
+    {
+     "sent_id": "private_005#s3",
+     "text": "(사기업 문장 비공개)",
+     "missed": [],
+     "wrong": [
+      "Machine Learning Engineer/SKILL",
+      "ML 프레임워크/SKILL"
+     ]
+    }
+   ]
+  },
+  "ner": {
+   "sent_per_sec": 31.13,
+   "cost_per_1k_usd": 0.0,
+   "device": "cpu",
+   "train": {
+    "model": "klue/roberta-base",
+    "lr": 5e-05,
+    "epochs": 5,
+    "batch": 32,
+    "max_len": 128,
+    "seed": 42,
+    "n_train": 6528,
+    "n_val": 715,
+    "val": {
+     "precision": 0.6563146997929606,
+     "recall": 0.7511848341232228,
+     "f1": 0.7005524861878454
+    },
+    "trained_at": "2026-12-14T01:43"
+   },
+   "scores": {
+    "all": {
+     "SKILL": {
+      "precision": 0.7703,
+      "recall": 0.7917,
+      "f1-score": 0.7808,
+      "support": 72.0
+     },
+     "CERT": {
+      "precision": 0.6364,
+      "recall": 0.7778,
+      "f1-score": 0.7,
+      "support": 18.0
+     },
+     "EXP": {
+      "precision": 0.2857,
+      "recall": 0.6667,
+      "f1-score": 0.4,
+      "support": 3.0
+     },
+     "micro": {
+      "precision": 0.7087,
+      "recall": 0.7849,
+      "f1-score": 0.7449,
+      "support": 93.0
+     },
+     "macro": {
+      "precision": 0.5641,
+      "recall": 0.7454,
+      "f1-score": 0.6269,
+      "support": 93.0
+     }
+    },
+    "public": {
+     "SKILL": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+     },
+     "CERT": {
+      "precision": 0.6364,
+      "recall": 0.7778,
+      "f1-score": 0.7,
+      "support": 18.0
+     },
+     "EXP": {
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1-score": 0.4,
+      "support": 1.0
+     },
+     "micro": {
+      "precision": 0.5357,
+      "recall": 0.7895,
+      "f1-score": 0.6383,
+      "support": 19.0
+     },
+     "macro": {
+      "precision": 0.2955,
+      "recall": 0.5926,
+      "f1-score": 0.3667,
+      "support": 19.0
+     }
+    },
+    "private": {
+     "SKILL": {
+      "precision": 0.7917,
+      "recall": 0.7917,
+      "f1-score": 0.7917,
+      "support": 72.0
+     },
+     "EXP": {
+      "precision": 0.3333,
+      "recall": 0.5,
+      "f1-score": 0.4,
+      "support": 2.0
+     },
+     "micro": {
+      "precision": 0.7733,
+      "recall": 0.7838,
+      "f1-score": 0.7785,
+      "support": 74.0
+     },
+     "macro": {
+      "precision": 0.5625,
+      "recall": 0.6458,
+      "f1-score": 0.5958,
+      "support": 74.0
+     }
+    }
+   },
+   "errors": [
+    {
+     "sent_id": "alio_288013#s5",
+     "text": "OA관련 자격증 및 운전면허증 보유자는 작업원 등록심사 시 자격증 보유점수 인정가능",
+     "missed": [
+      "운전면허/CERT"
+     ],
+     "wrong": [
+      "운전면허증/CERT"
+     ]
+    },
+    {
+     "sent_id": "alio_304557#s1",
+     "text": "채용인원 : IT 사업관리·컨설팅(2명) / 플랫폼 아키텍처 설계·운영(2명) / 사이버위협 분석·대응(2명) / 글로벌 투자금융(2명) / 글로벌 금융(통번역사)(1명) / 자금운용(1명) / 보험계리사(2명) / 공인회계사(KICPA)(3명)",
+     "missed": [
+      "KICPA/CERT"
+     ],
+     "wrong": [
+      "CPA/CERT"
+     ]
+    },
+    {
+     "sent_id": "alio_294428#s2",
+     "text": "TOEIC 700점 이상, TEPS 264점 이상, TOEFL 550점(PBT) / 79점(IBT) 이상, G-TELP Level2의 64점 이상, FLEX 541점 이상, TOEIC SPEAKING IM2(120점) 이상, TEPS SPEAKING 3+ 이상, OPIC IM2 이상 중 하나",
+     "missed": [
+      "TOEFL 550점/CERT",
+      "G-TELP Level2/CERT"
+     ],
+     "wrong": [
+      "TOEFL 550점(PBT)/CERT",
+      "T/CERT",
+      "G-TELP Level2의/CERT"
+     ]
+    },
+    {
+     "sent_id": "alio_297110#s28",
+     "text": "운전면허 자격 소지자(제1종 또는 제2종)",
+     "missed": [],
+     "wrong": [
+      "제1종/CERT",
+      "제2종/CERT"
+     ]
+    },
+    {
+     "sent_id": "alio_305372#s7",
+     "text": ") ① 전기 또는 ICT분야 산업기사 이상 ② 감리원 자격(중급 이상) ③ 정보통신 기술자 경력수첩(중급 이상) ④ 전기공사 기술자 경력수첩(중급 이상) ⑤ 안전관련 산업기사 이상",
+     "missed": [],
+     "wrong": [
+      "산업기사/CERT"
+     ]
+    },
+    {
+     "sent_id": "alio_305751#s6",
+     "text": "유기계약직(경력)",
+     "missed": [],
+     "wrong": [
+      "직/EXP"
+     ]
+    },
+    {
+     "sent_id": "alio_292441#s8",
+     "text": "해당분야의 학사학위 소지자(졸업예정자 포함) 또는 전문학사 졸업 후 2년이상 해당분야 경력이 있는 자",
+     "missed": [],
+     "wrong": [
+      "2년/EXP"
+     ]
+    },
+    {
+     "sent_id": "alio_304557#s3",
+     "text": "IT 사업관리·컨설팅",
+     "missed": [],
+     "wrong": [
+      "IT 사업관리/SKILL",
+      "컨설팅/SKILL"
+     ]
+    },
+    {
+     "sent_id": "alio_290142#s10",
+     "text": "[기술 6급-내압용기검사 2명]",
+     "missed": [],
+     "wrong": [
+      "6급/EXP"
+     ]
+    },
+    {
+     "sent_id": "private_002#s9",
+     "text": "(사기업 문장 비공개)",
+     "missed": [
+      "Multimodal/SKILL"
+     ],
+     "wrong": [
+      "Multimodal policy/SKILL"
+     ]
+    },
+    {
+     "sent_id": "private_030#s7",
+     "text": "(사기업 문장 비공개)",
+     "missed": [
+      "Multi-Agent/SKILL"
+     ],
+     "wrong": []
+    },
+    {
+     "sent_id": "private_021#s7",
+     "text": "(사기업 문장 비공개)",
+     "missed": [
+      "VLM/SKILL"
+     ],
+     "wrong": [
+      "VLM Fine-tuning/SKILL",
+      "프롬프트/SKILL"
+     ]
+    }
+   ]
+  }
+ },
+ "data_quality": {
+  "preprocess.json": {
+   "postings": {
+    "public": 1500,
+    "private": 40
+   },
+   "excluded": {
+    "attachment_only": 127
+   },
+   "removed_lines": {
+    "age": 813,
+    "military": 1266,
+    "no_limit": 1059,
+    "too_short": 934,
+    "availability": 593,
+    "disqualify": 1192,
+    "refer": 353,
+    "residence": 264,
+    "header": 433,
+    "location": 47
+   },
+   "sentences": {
+    "public/normal": 15324,
+    "public/normal/unique": 7618,
+    "public/social_pref": 6439,
+    "public/social_pref/unique": 2694,
+    "leak_removed_from_train": 4940,
+    "private/normal": 444,
+    "private/normal/unique": 443,
+    "private/social_pref": 1,
+    "private/social_pref/unique": 1
+   },
+   "splits": {
+    "train": 1178,
+    "val": 169,
+    "test": 66
+   },
+   "split_by_sector": {
+    "public/val": 161,
+    "public/train": 1161,
+    "public/test": 51,
+    "private/val": 8,
+    "private/test": 15,
+    "private/train": 17
+   }
+  },
+  "label_silver.json": {
+   "silver.jsonl": {
+    "sentences": 7243,
+    "with_entity": 2149,
+    "entities": 4227,
+    "by_label": {
+     "EXP": 1055,
+     "CERT": 1961,
+     "SKILL": 1211
+    },
+    "dropped": 477,
+    "dropped_ratio": 0.1014,
+    "by_sector": {
+     "public": 6952,
+     "private": 291
+    }
+   },
+   "llm_test.jsonl": {
+    "sentences": 594,
+    "with_entity": 162,
+    "entities": 313,
+    "by_label": {
+     "CERT": 55,
+     "EXP": 57,
+     "SKILL": 201
+    },
+    "dropped": 35,
+    "dropped_ratio": 0.1006,
+    "by_sector": {
+     "public": 443,
+     "private": 151
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+# 숫자·모델명·경로는 여기서만 바꾼다. 비밀값은 .env
+seed: 42
+
+paths:
+  raw_alio: data/raw/alio_it.jsonl
+  raw_private: data/raw/private_jd.txt
+  processed_dir: data/processed
+  labeled_dir: data/labeled
+  reports_dir: reports
+
+alio:
+  url: https://opendata.alio.go.kr/new/v1/recruit/list.do
+  ncs: R600020            # 정보통신
+  ongoing: N              # N = 마감 공고 (학습 데이터용)
+  rows_per_page: 100
+  target_count: 1500      # PRD: 1,000~2,000건
+  delay_s: 0.5            # 페이지 요청 간 대기
+
+teacher:                  # D-015
+  model: gpt-4.1-mini     # D-019
+  price_per_1m_input: 0.40   # USD, 비용 비교용 (모델 바꾸면 같이 수정)
+  price_per_1m_output: 1.60
+  prompt_version: label-v3
+
+preprocess:               # D-010, D-012
+  test_pct_public: 5      # 공고 해시 기준 % (gold 공기업 40문장을 뽑을 test 공고)
+  test_pct_private: 50    # 사기업은 절반을 test 로 (gold 60문장 + 학습용 절반)
+  val_pct: 10

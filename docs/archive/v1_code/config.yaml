@@ -1,0 +1,62 @@
+# 숫자·모델명·버전은 여기서만 바꾼다 (CLAUDE.md §5). 바꾸면 평가를 다시 돌린다.
+
+paths:
+  experiences: data/experiences.yaml          # 없으면 experiences.example.yaml 사용
+  experiences_example: data/experiences.example.yaml
+  synonyms: data/synonyms.yaml
+  postings_dir: data/postings                 # 수집 원문 (git 제외)
+  postings_sample_dir: data/postings_sample   # 익명화 샘플 (제출용)
+  db: data/app.db
+  cache_dir: data/cache
+
+llm:                 # D-023. 환경변수 JDM_LLM_BACKEND 로 덮어쓸 수 있다
+  backend: ollama    # ollama(로컬, 기본) | nim(교사·비교용)
+  teacher: nim       # 학습 데이터 생성용 (train/make_dataset.py)
+  temperature: 0
+  timeout_s: 120
+  max_retries: 2
+  embed_batch_size: 32
+  backends:
+    ollama:
+      base_url: http://localhost:11434/v1
+      api_key_env: null             # 키 불필요
+      chat_model: qwen2.5:3b        # 파인튜닝 후: jd-extractor (train/serve/Modelfile)
+      embed_model: bge-m3
+      structured: response_format   # Ollama OpenAI 호환 json_schema (토요일 실제 확인)
+    nim:
+      base_url: https://integrate.api.nvidia.com/v1
+      api_key_env: NIM_API_KEY
+      chat_model: meta/llama-3.3-70b-instruct
+      embed_model: baai/bge-m3
+      structured: nvext             # NIM guided_json (D-022)
+
+versions:            # 프롬프트·로직을 바꾸면 올린다
+  extractor: ext-v1
+  normalizer: norm-v1
+  matcher: match-v1
+  recommender: rec-v1
+
+scoring:             # PRD §7, D-009
+  weight:
+    required: 1.0
+    preferred: 0.5
+    unknown: 0.5     # API 키워드만 있는 공고 (D-018)
+  verdict_score:
+    met: 1.0
+    partial: 0.3
+    unmet: 0.0
+  apply_threshold: 0.6          # 지금 지원 추천 기준 (D-014)
+  include_unknown_eligibility: true
+  priority_top_n: 8             # 추천 입력 갭 개수 (F8)
+
+sources:
+  default: local                # local | saramin | scrape
+  saramin:
+    base_url: https://oapi.saramin.co.kr/job-search
+    count: 30
+  scrape:                       # D-019 조건
+    max_per_run: 30
+    delay_s: 3.0
+    min_text_chars: 200         # 이보다 짧으면 이미지 공고로 보고 건너뜀
+    user_agent: "jd-skill-matcher/0.1 (personal study project)"
+    detail_url: "https://www.saramin.co.kr/zf_user/jobs/relay/view-detail?rec_idx={id}"
