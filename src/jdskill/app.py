@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from jdskill.matching import Profile, frequency, guess_fields, norm, posting_readiness, roadmap  # noqa: E402
+from jdskill.config import has_secret  # noqa: E402
 from jdskill.recommend import profile_from_text, recommend_projects  # noqa: E402
 
 st.set_page_config(page_title="JD 역량 매칭", page_icon="🎯", layout="wide")
@@ -147,6 +148,8 @@ def project_cards(projects: list[dict]) -> None:
 # ---------------- 사이드바: 내 프로필 ----------------
 d = default_profile()
 ss = st.session_state
+HAS_KEY = has_secret("OPENAI_API_KEY")
+NO_KEY_MSG = "공개 배포판에서는 프로젝트 추천(OpenAI 호출)을 꺼 두었어요. 로컬에서 `.env`에 키를 넣으면 쓸 수 있어요."
 ss.setdefault("skills_txt", ", ".join(d.get("skills", [])))
 ss.setdefault("certs_txt", ", ".join(d.get("certs", [])))
 ss.setdefault("years_val", float(d.get("years", 0)))
@@ -272,7 +275,9 @@ with tab1:
         st.caption("빈도 높은 부족 기술을 2~4개씩 묶어, 보유 기술을 확장하는 프로젝트로 제안합니다 · "
                    "OpenAI에는 역량 이름만 보냅니다 · 경력(EXP)은 프로젝트로 채울 수 없어 제외")
         rec_key = (role, tuple(g["역량"] for g in sk_gaps), skills)
-        if st.button("✨ 프로젝트 추천 받기", type="primary") and sk_gaps:
+        if not HAS_KEY:
+            st.info(NO_KEY_MSG)
+        if st.button("✨ 프로젝트 추천 받기", type="primary", disabled=not HAS_KEY) and sk_gaps:
             with st.spinner("부족 역량을 묶어 프로젝트를 설계하는 중…"):
                 try:
                     ss["rec"] = (rec_key, recommend_projects(sk_gaps, prof.skills, role))
@@ -360,14 +365,16 @@ with tab3:
                 st.markdown("#### 💡 로드맵을 채우는 프로젝트")
                 st.caption("필수 → 우대 순서의 부족 기술로 프로젝트를 묶어요 · OpenAI에는 역량 이름만 보냅니다")
                 tkey = (role, tuple(g["역량"] for g in tg_gaps), skills)
-                if st.button("✨ 이 공고용 프로젝트 추천", key="tg_rec"):
+                if not HAS_KEY:
+                    st.info(NO_KEY_MSG)
+                if st.button("✨ 이 공고용 프로젝트 추천", key="tg_rec", disabled=not HAS_KEY):
                     with st.spinner("로드맵 순서대로 프로젝트를 설계하는 중…"):
                         try:
-                            ss["tg_rec"] = (tkey, recommend_projects(tg_gaps, prof.skills, role))
+                            ss["tg_rec_out"] = (tkey, recommend_projects(tg_gaps, prof.skills, role))
                         except RuntimeError as e:
                             st.error(str(e))
-                if ss.get("tg_rec") and ss["tg_rec"][0] == tkey:
-                    project_cards(ss["tg_rec"][1])
+                if ss.get("tg_rec_out") and ss["tg_rec_out"][0] == tkey:
+                    project_cards(ss["tg_rec_out"][1])
 
 # ---------------- 탭4: 모델 성능 ----------------
 with tab4:

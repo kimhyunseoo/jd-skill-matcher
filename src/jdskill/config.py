@@ -36,6 +36,12 @@ def secret(name: str) -> str:
     return v
 
 
+def has_secret(name: str) -> bool:
+    """키가 있는지만 확인 (값은 반환하지 않음). 배포판에서 OpenAI 기능 on/off 용 (D-025)."""
+    load_dotenv(ROOT / ".env")
+    return bool(os.getenv(name, "").strip())
+
+
 def scrub(text: str, *names: str) -> str:
     """문자열에서 비밀값을 *** 로 가린다 (예외 메시지·로그용)."""
     for n in names or ("ALIO_API_KEY", "OPENAI_API_KEY", "SARAMIN_ACCESS_KEY"):
